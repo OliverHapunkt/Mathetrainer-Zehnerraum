@@ -27,6 +27,11 @@ Lerntrainer (statische Seite, GitHub Pages von `main`) für ein Kind in Klasse 2
 - Bild: Äpfel auf Pferde verteilt, Rest im Eimer (`appleVis`, nur bei Teiler ≤ 6 und Ergebnis ≤ 6, erst in der Hilfe/nach Lösung)
 - Kernregel für Rückmeldungen: Der Rest muss kleiner als der Teiler sein
 
+## Spiel: Pony-Parcours (Mathe)
+- Stationen `parcours-mal`, `parcours-rest`, `parcours-plus`, `parcours-alles` (Gruppe „Spiel: Pony-Parcours“ in `js/topics/mathe-klasse2.js`), nutzen die vorhandenen Aufgaben-Generatoren, also dieselbe Diagnose, Hilfe und Fehlerstatistik
+- Station-Feld `track:fn` ersetzt in core.js die Hufeisen-Punkte durch die Hindernisbahn (`parcoursTrack`, liest `P`): 1. Versuch richtig = Stange bleibt oben (grün), 2. Versuch/Hilfe = Stange fällt (orange) und ein Extra-Hindernis kommt dazu (das ist das normale `requeue`)
+- Bewusst ohne Zeitdruck und ohne Gegner
+
 ## Englisch Klasse 3
 - `js/topics/englisch-klasse3.js` (Fach `englisch`, Thema `en3`), Bilder in `js/visuals-english.js` (`ENVIS`: Schulsachen mit Farbe, Orte, Farbkleckse, Zwanzigerfeld – ohne Text im Bild)
 - Stationen `en-school`, `en-colours`, `en-numbers`, `en-hello`, `en-places`; Turnier = „Kleiner Test“ (10 Aufgaben wie in der Probe: Bild → englisch schreiben/auswählen)

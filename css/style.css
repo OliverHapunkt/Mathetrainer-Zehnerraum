@@ -82,6 +82,11 @@ details.parents summary{cursor:pointer;font-weight:800}
 .top{display:flex;align-items:center;gap:10px}
 .top h2{font-size:1.15rem;flex:1;min-width:0}
 .dots{display:flex;gap:6px;flex-wrap:wrap}
+.track{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:8px 10px 6px}
+.track svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto;overflow:visible}
+.trackcap{text-align:center;font-size:.85rem;color:var(--muted);margin-top:2px}
+.track .jump{animation:jump .7s ease-out}
+@keyframes jump{0%{transform:translate(var(--nx),0)}50%{transform:translate(calc(var(--nx)*.5),-30px)}100%{transform:translate(0,0)}}
 .dot{width:26px;height:26px;color:var(--line)}
 .dot.a{color:var(--hay)}.dot.b{color:var(--good)}.dot.c{color:var(--info)}.dot.now{color:var(--muted)}
 .card{background:var(--surface);border-radius:22px;border:2px solid var(--line);padding:20px 18px;display:flex;flex-direction:column;gap:16px}

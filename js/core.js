@@ -214,7 +214,7 @@ function renderPractice(){
   ctrl=`${k==='rest'?`<p class="small muted resthint">${onQ?'Erst das <b>Ergebnis</b> eintippen, dann weiter zum <b>Rest</b>.':'Jetzt den <b>Rest</b> eintippen. Kein Rest? Dann tippe <b>0</b>.'}</p>`:''}<div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="del" aria-label="Löschen">⌫</button><button data-k="0">0</button><button class="go" data-k="ok">${onQ?'Zum Rest →':'Prüfen'}</button></div>`}
  const helpers=P.flashing?'<div class="helpers"></div>':`<div class="helpers">${t.stepsOnly||P.mode==='main'?`<button class="linkbtn" data-act="speak">${ICON.speaker} Vorlesen</button>`:''}${t.flash&&!P.solved&&!P.flashing&&P.mode==='main'?'<button class="linkbtn" data-act="reflash">Nochmal zeigen</button>':''}${P.mode==='main'&&!P.solved&&t.steps&&t.steps.length?'<button class="linkbtn" data-act="help">Hilf mir Schritt für Schritt</button>':''}${s.learn.length?'<button class="linkbtn" data-act="relearn">Erklärung nochmal</button>':''}</div>`;
  app.innerHTML=`<div class="top"><button class="linkbtn" data-act="home">← Stall</button><h2>${s.title}</h2></div>
- <div class="dots" aria-label="Aufgabe ${P.i+1} von ${P.tasks.length}">${dots}</div>
+ ${s.track?`<div class="track">${s.track()}</div>`:`<div class="dots" aria-label="Aufgabe ${P.i+1} von ${P.tasks.length}">${dots}</div>`}
  <div class="card">${head}${vis?`<div class="vis">${vis}</div>`:''}${steps}${fb}${ctrl}</div>
  <div class="row" style="justify-content:space-between;flex-wrap:nowrap">${pony(ponyMood,64)}${helpers}</div>`;
  ponyMood='calm';

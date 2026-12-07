@@ -43,6 +43,9 @@ Stations-IDs müssen über alle Themen eindeutig sein (Präfix mit dem Themen-K�
 - `js/topics/_vorlage.js` – Vorlage für neue Themen (nicht eingebunden)
 - `js/main.js` – Startet die App
 
+## Pony-Parcours (Mathe-Spiel)
+Sternchen springt über Hindernisse: jede richtige Rechnung ist ein Sprung, bei Fehlern fällt die Stange und es kommt ein Extra-Hindernis. Vier Parcours: Mal und Geteilt, Teilen mit Rest, Plus und Minus, Alles gemischt. Kein Zeitdruck.
+
 ## Englisch (Klasse 3)
 Fach **Englisch** mit fünf Übungsplätzen: School things, Colours, Numbers 1–20, Hello! (sich vorstellen) und Places. Lernkarten mit Bildern zum Antippen und Anhören, Merk-Tricks für schwierige Schreibweisen. Der **Kleine Test** mischt Aufgaben wie in einer Probe: Bild anschauen, englisches Wort schreiben oder auswählen.
 

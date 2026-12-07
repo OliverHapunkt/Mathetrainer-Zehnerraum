@@ -168,6 +168,24 @@ function genRest(){
   after:`${a} : ${b} = ${ans}<br>Probe: ${probe} ✓`}}
 function genMix(){return pick([genMinus,genMinus,genPlus,genPH,genHF,genNB,genTU,genEMS,genRest])()}
 
+/* ---------- Spiel: Pony-Parcours ----------
+   Jede Aufgabe ist ein Hindernis. Richtig beim 1. Versuch = sauberer Sprung (Stange oben).
+   2. Versuch oder Hilfe = Stange fällt, am Ende kommt ein Extra-Hindernis (das ist das normale Wiederholen). */
+function parcoursTrack(){
+ const N=P.tasks.length,W=360,x0=36,gy=80,step=(W-2*x0)/N,cx=i=>x0+(i+.5)*step;
+ const extra=N-STMAP[P.id].n,cur=Math.min(P.i+1,N);
+ let s=`<svg viewBox="0 0 ${W} 94" role="img" aria-label="Parcours, Hindernis ${cur} von ${N}"><line x1="6" y1="${gy}" x2="${W-6}" y2="${gy}" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>`;
+ const flag=(x,c)=>`<path d="M${x} ${gy}V${gy-46}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><path d="M${x} ${gy-46}l16 6-16 6z" fill="${c}"/>`;
+ s+=flag(14,'var(--grass)')+flag(W-22,'var(--ones)');
+ for(let i=0;i<N;i++){const x=cx(i),r=P.res[i],now=i===P.i&&!P.solved;
+  const col=r==='a'?'var(--good)':r?'var(--warn)':now?'var(--hay)':'var(--muted)';
+  s+=`<path d="M${x-9} ${gy}V${gy-32}M${x+9} ${gy}V${gy-32}" stroke="${col}" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+  s+=r&&r!=='a'?`<path d="M${x-13} ${gy-4}L${x+12} ${gy-1}" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`:`<path d="M${x-9} ${gy-28}H${x+9}" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`}
+ const px=P.solved?cx(P.i)+step/2:cx(P.i)-step/2,sz=42;
+ s+=`<g ${P.solved?'class="jump"':''} style="--nx:${(-step).toFixed(1)}px">${pony(P.solved?'happy':'calm',sz).replace('<svg ',`<svg x="${(px-sz/2).toFixed(1)}" y="${gy-sz*1.05+2}" `).replace('class="pony happy"','class="pony"')}</g></svg>`;
+ return s+`<div class="trackcap">Hindernis ${cur} von ${N}${extra>0?` · ${extra} Extra-Hindernis${extra>1?'se':''}`:''}</div>`}
+const PARCOURS_LEARN=[{h:'Der Pony-Parcours',b:`<p>${PONY} läuft einen Parcours mit <b>Hindernissen</b>. Jede richtige Rechnung ist ein <b>Sprung</b>.</p><ol class="rules"><li>Gleich richtig? Dann springt ${PONY} <b>sauber</b>. Die Stange bleibt oben.</li><li>Zweiter Versuch oder Hilfe? Dann <b>fällt die Stange</b>. Am Ende kommt ein <b>Extra-Hindernis</b>, damit du es nochmal übst.</li><li>Du hast <b>keinen Zeitdruck</b>. Rechne in Ruhe!</li></ol><div class="merk"><small>Ziel</small>Alle Stangen oben lassen – das ist ein <b>Profi-Parcours</b>.</div>`}];
+const parcours=(id,title,sub,gen)=>({id,group:'Spiel: Pony-Parcours',title,sub,gen,n:8,track:parcoursTrack,learn:PARCOURS_LEARN});
 /* ---------- stations + lessons ---------- */
 const ST=[
  {id:'minus',title:'Minus über den Zehner',sub:'Die Umdreh-Falle austricksen',gen:genMinus,n:6,learn:[
@@ -212,6 +230,11 @@ const ST=[
   {h:'Ein Beispiel',b:`<div class="story">Tim isst <b>24</b> Kekse. Kilian schafft nur <b>halb so viele</b>.<div class="frage">Wie viele essen beide zusammen?</div></div><p>Schritt 1: Kilian: 24 : 2 = 12<br>Schritt 2: Zusammen: 24 + 12 = 36</p><div class="merk">12 ist noch nicht die Antwort! Gefragt war: <b>zusammen</b>.</div>`},
   {h:'Signalwörter',b:`<div class="sig"><b>zusammen</b><span>plus</span><b>dazu</b><span>plus</span><b>mehr als</b><span>plus</span><b>weniger als</b><span>minus</span><b>weg, aufgegessen</b><span>minus</span><b>halb so viele</b><span>durch 2 teilen</span><b>doppelt so viele</b><span>zweimal dazu</span></div>`}]}
 ];
+ST.push(
+ parcours('parcours-mal','Mal und Geteilt','Spring über das Einmaleins',genEMS),
+ parcours('parcours-rest','Teilen mit Rest','Äpfel verteilen und springen',genRest),
+ parcours('parcours-plus','Plus und Minus','Über den Zehner springen',()=>pick([genPlus,genMinus])()),
+ parcours('parcours-alles','Alles gemischt','Der große Parcours',genMix));
 /* ---------- Thema registrieren ---------- */
 registerTopic({
  id:'mathe-kl2',
@@ -237,5 +260,5 @@ registerTopic({
   zuwenig:'Teilen mit Rest: Ergebnis zu klein',
   restfalsch:'Teilen mit Rest: Rest falsch berechnet',
   restpruefen:'Teilen mit Rest: Probe nicht gemacht'},
- parentNote:'Typische Stolperstellen in Klasse 2: Minus mit Zehnerübergang (Einer werden umgedreht, z. B. 68 − 19 = 51), Platzhalteraufgaben, Tausch- vs. Umkehraufgabe, Hunderterfeld, Nachbarzahlen, Einmaleins (Mal und Geteilt), Teilen mit Rest (Rest muss kleiner als der Teiler sein) und zweischrittige Sachaufgaben.'
+ parentNote:'Typische Stolperstellen in Klasse 2: Minus mit Zehnerübergang (Einer werden umgedreht, z. B. 68 − 19 = 51), Platzhalteraufgaben, Tausch- vs. Umkehraufgabe, Hunderterfeld, Nachbarzahlen, Einmaleins (Mal und Geteilt), Teilen mit Rest (Rest muss kleiner als der Teiler sein) und zweischrittige Sachaufgaben. Der Pony-Parcours übt dieselben Aufgaben als Spiel: Jede richtige Antwort ist ein Sprung, bei einem Fehler fällt die Stange und es kommt ein Extra-Hindernis. Es gibt keinen Zeitdruck.'
 });
