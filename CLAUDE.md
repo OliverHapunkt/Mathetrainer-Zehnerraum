@@ -13,7 +13,7 @@ Lerntrainer (statische Seite, GitHub Pages von `main`) für ein Kind in Klasse 2
 - localStorage-Schlüssel `lernstall.v1` und bestehende Stations-IDs beibehalten (sonst geht der Fortschritt verloren)
 
 ## Aufbau
-- `js/core.js` Kern (Fachwahl, Übungsablauf, Aufgabenarten num/choice/word/tiles)
+- `js/core.js` Kern (Fachwahl mathe/englisch/hsu, Übungsablauf, Aufgabenarten num/rest/choice/word/tiles; `optHtml` für Bild-Antworten; Leertaste in der Tastatur)
 - `js/topics/*.js` je Thema eine Datei, `registerTopic({subject:'mathe'|'hsu', …})`, in `index.html` einbinden
 - Inhalte HSU „Der Wald“ stammen aus dem Schulheft (Stockwerke, Teile des Baumes, Waldregeln, Nadelbäume)
 
@@ -26,6 +26,12 @@ Lerntrainer (statische Seite, GitHub Pages von `main`) für ein Kind in Klasse 2
 - Aufgabenart `kind:'rest'` in core.js: zwei Felder „Ergebnis R Rest“, `answer:'5 R 1'`; Eingabe Ziffern, „Zum Rest →“ (Tastatur: R/Leertaste/Tab), dann Prüfen
 - Bild: Äpfel auf Pferde verteilt, Rest im Eimer (`appleVis`, nur bei Teiler ≤ 6 und Ergebnis ≤ 6, erst in der Hilfe/nach Lösung)
 - Kernregel für Rückmeldungen: Der Rest muss kleiner als der Teiler sein
+
+## Englisch Klasse 3
+- `js/topics/englisch-klasse3.js` (Fach `englisch`, Thema `en3`), Bilder in `js/visuals-english.js` (`ENVIS`: Schulsachen mit Farbe, Orte, Farbkleckse, Zwanzigerfeld – ohne Text im Bild)
+- Stationen `en-school`, `en-colours`, `en-numbers`, `en-hello`, `en-places`; Turnier = „Kleiner Test“ (10 Aufgaben wie in der Probe: Bild → englisch schreiben/auswählen)
+- Britisches Englisch wie in der bayerischen Grundschule (rubber, colour, grey); Vorlesen mit `sayEn()` (en-GB), dazu „Sprich:“-Hinweise; Knöpfe mit `data-en` sprechen vor
+- Schwierige Wörter (`hard:true`) werden gelegt (tiles) statt getippt
 
 ## Rechen-Erklärer (Mathe)
 - `js/calc-engine.js`: reine Erklär-Logik `CALC.explain(a,op,b)` (+ − · :), Schritte nach Heft-Methode (Zehner zuerst, Zehnerübergang, Tausch-/Umkehraufgabe, Kernaufgaben beim Einmaleins). Ohne DOM, per `node`/`vm` testbar.

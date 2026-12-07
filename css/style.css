@@ -111,6 +111,25 @@ details.parents summary{cursor:pointer;font-weight:800}
 .opt{min-height:60px;border-radius:16px;background:var(--surface2);border:2px solid var(--line);padding:10px 16px;font-family:var(--display);font-weight:500;font-size:1.3rem;text-align:center;font-variant-numeric:tabular-nums}
 .opt:hover{border-color:var(--grass)}
 .opt.wrong{border-color:var(--warn);opacity:.55;text-decoration:line-through}
+.opts.picopts{display:grid;grid-template-columns:repeat(3,1fr)}
+.picopts .opt{padding:8px;min-height:96px;display:flex;align-items:center;justify-content:center}
+.picopts .opt svg{width:100%;max-width:96px;height:auto}
+.kk.space{flex:1 1 200px;font-size:1rem;font-family:var(--body)}
+/* Englisch */
+.enpic{display:block;margin:4px auto 0;width:150px;height:auto}
+.engrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:10px 0}
+.encard{background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:8px 6px;text-align:center;font:inherit;color:var(--ink)}
+.encard svg{width:72px;height:72px;display:block;margin:0 auto 4px}
+.encard b{display:block;font-family:var(--display);font-size:1.2rem;color:var(--tens)}
+.encard small{display:block;color:var(--muted);font-size:.82rem;line-height:1.25}
+.encard .spk{display:inline-flex;align-items:center;gap:3px;font-size:.8rem;color:var(--tens)}
+.encard .spk svg{width:16px;height:16px;display:inline;margin:0}
+.enword{font-family:var(--display);font-weight:600;color:var(--tens);font-size:1.15em}
+.dlg{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.dlg div{padding:8px 14px;border-radius:16px;max-width:85%;background:var(--surface2);border:2px solid var(--line)}
+.dlg div.r{align-self:flex-end;background:var(--info-soft);border-color:var(--info)}
+.saybtn{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:6px 14px;border-radius:999px;border:2px solid var(--tens);background:var(--info-soft);color:var(--tens);font:inherit;font-weight:700}
+.saybtn svg{width:20px;height:20px}
 .steps{display:flex;flex-direction:column;gap:10px}
 .step{display:flex;gap:10px;align-items:flex-start;font-size:1.05rem}
 .step .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.9rem;background:var(--surface2);border:2px solid var(--line)}

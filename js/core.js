@@ -12,7 +12,11 @@ const S=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function bump(tag){S.err[tag]=(S.err[tag]||0)+1}
 /* Vorlesen ohne Mathe-Ersetzungen (für Sachunterricht, Deutsch …) */
-function sayPlain(html){try{let h=String(html);while(/<svg/.test(h))h=h.replace(/<svg(?:(?!<svg)[\s\S])*?<\/svg>/g,' ');const tx=h.replace(/<[^>]+>/g,' ').replace(/\{\?\}/g,' … ').replace(/\s+/g,' ');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(tx);u.lang='de-DE';u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
+/* lang 'en-GB' für Englisch: sucht eine englische Stimme (britisch bevorzugt) */
+function sayPlain(html,lang){try{let h=String(html);while(/<svg/.test(h))h=h.replace(/<svg(?:(?!<svg)[\s\S])*?<\/svg>/g,' ');const tx=h.replace(/<[^>]+>/g,' ').replace(/\{\?\}/g,' … ').replace(/\s+/g,' ');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(tx);u.lang=lang||'de-DE';u.rate=lang&&lang.startsWith('en')?.8:.88;
+ if(lang&&lang.startsWith('en')){const V=speechSynthesis.getVoices(),v=V.find(x=>x.lang==='en-GB')||V.find(x=>/^en[-_]/i.test(x.lang));if(v)u.voice=v}
+ speechSynthesis.speak(u)}catch(e){}}
+function sayEn(t){sayPlain(t,'en-GB')}
 function speak(html){try{const tx=html.replace(/<[^>]+>/g,' ').replace(/\{\?\}|\?(?=\s*$)/g,' wie viel ').replace(/−/g,' minus ').replace(/:/g,' geteilt durch ').replace(/\s+/g,' ');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(tx);u.lang='de-DE';u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
 
 const ICON={
@@ -52,6 +56,7 @@ const TOPICS=[],STMAP={};
 /* Fächer: jedes Thema gehört zu einem Fach (subject). Beim Start wählt das Kind das Fach. */
 const SUBJECTS={
  mathe:{title:'Mathe',sub:'Rechnen wie ein Profi',icon:'<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="var(--info-soft)"/><path d="M20 18v16M12 26h16M38 26h14M38 42h14M38 48h14M14 42l12 10M26 42 14 52" stroke="var(--tens)" stroke-width="4" stroke-linecap="round"/></svg>'},
+ englisch:{title:'Englisch',sub:'Hello! Words and colours',icon:'<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="var(--hay-soft)"/><path d="M14 16h36a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H30l-10 8v-8h-6a6 6 0 0 1-6-6V22a6 6 0 0 1 6-6z" fill="#fff" stroke="var(--tens)" stroke-width="3"/><text x="32" y="35" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="var(--tens)">Hi!</text></svg>'},
  hsu:{title:'HSU',sub:'Heimat- und Sachunterricht',icon:'<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="14" fill="var(--good-soft)"/><path d="M32 10 46 32H38L49 47H15L26 32H18Z" fill="var(--grass)"/><rect x="29" y="47" width="6" height="9" rx="2" fill="var(--horse)"/></svg>'}
 };
 function registerTopic(t){
@@ -71,7 +76,8 @@ let view=S.name?'pick':'welcome',P=null,L=null,ponyMood='calm',confirmReset=fals
 const PRAISE_M=['Super gemacht!','Richtig! Sternchen wiehert vor Freude.','Klasse – sauber gerechnet!','Stark! So geht das.','Ja! Volltreffer.','Richtig! Du wirst immer sicherer.'];
 const PRAISE_H=['Super gemacht!','Richtig! Sternchen wiehert vor Freude.','Klasse – genau richtig!','Stark! Du bist ein echter Wald-Profi.','Ja! Volltreffer.','Richtig! Du wirst immer sicherer.'];
 const PRAISE_W=['Perfekt geschrieben!','Richtig! Jeder Buchstabe sitzt.','Super! Das Wort kannst du jetzt.','Klasse – fehlerfrei!','Ja! Sternchen ist stolz auf dich.'];
-function praise(){if(P&&P.t&&(P.t.kind==='word'||P.t.kind==='tiles'))return pick(PRAISE_W);return pick(P&&isPlain(P.id)?PRAISE_H:PRAISE_M)}
+const PRAISE_E=['Great! Super gemacht!','Well done! Richtig!','Excellent! Sternchen wiehert vor Freude.','Super! You are a star!','Yes! Volltreffer.','Perfect! Du wirst immer sicherer.'];
+function praise(){if(P&&STMAP[P.id]&&STMAP[P.id].subject==='englisch')return pick(PRAISE_E);if(P&&P.t&&(P.t.kind==='word'||P.t.kind==='tiles'))return pick(PRAISE_W);return pick(P&&isPlain(P.id)?PRAISE_H:PRAISE_M)}
 const PRAISE2=['Richtig! Beim zweiten Versuch geschafft – das zählt!','Ja! Gut, dass du nochmal nachgedacht hast.'];
 const STEPOK=['Richtig!','Genau!','Prima!','Stimmt!'];
 const TRY=['Noch nicht ganz. Schau nochmal genau hin.','Fast! Probier es nochmal in Ruhe.'];
@@ -171,7 +177,7 @@ function fill(str,val){return str.includes('{?}')?str.replace('{?}',val):str}
 function matches(kind,val,ans,acc){if(kind==='num')return +val===ans;if(kind==='word'||kind==='tiles'){const v=String(val).trim();return v===ans||(acc||[]).includes(v)}return val===ans}
 function keyboard(){const up=P.caps;
  return`<div class="kb" aria-label="Buchstaben-Tastatur">${KB.map((r,i)=>`<div class="kbr">${i===2?`<button class="kk wide ${up?'on':''}" data-kb="caps" aria-label="Großbuchstabe" title="Großbuchstabe">⇧</button>`:''}${[...r].map(c=>`<button class="kk" data-kb="${c}">${up&&c!=='ß'?c.toUpperCase():c}</button>`).join('')}${i===2?'<button class="kk wide" data-kb="del" aria-label="Löschen">⌫</button>':''}</div>`).join('')}
- <div class="kbr"><button class="kk go" data-kb="ok">Prüfen</button></div></div>`}
+ <div class="kbr"><button class="kk space" data-kb="space" aria-label="Leerzeichen">Leertaste</button><button class="kk go" data-kb="ok">Prüfen</button></div></div>`}
 function tilesPad(){const tl=curStep().tiles||[];
  return`<div class="tiles">${tl.map((c,i)=>`<button class="tile" data-tile="${i}" ${P.used.includes(i)?'disabled':''}>${esc(c)}</button>`).join('')}</div>
  <div class="row" style="justify-content:center"><button class="btn ghost small" data-kb="del">⌫ Zurück</button><button class="btn small" data-kb="ok">Prüfen</button></div>`}
@@ -200,7 +206,8 @@ function renderPractice(){
  let ctrl='';const k=P.solved?null:curKind();
  if(P.solved)ctrl=`<div class="row" style="justify-content:center"><button class="btn hay" data-act="next" id="nextbtn">${P.i===P.tasks.length-1?'Fertig!':'Weiter'}</button></div>`;
  else if(P.flashing)ctrl=`<p class="center flashhint"><b>Schau dir das Wort genau an …</b><br>Gleich verschwindet es. Dann schreibst du es auf.</p>`;
- else if(k==='choice'){const opts=P.mode==='main'?t.options:t.steps[P.si].options;ctrl=`<div class="opts">${opts.map(o=>`<button class="opt ${P.wrong.includes(o)?'wrong':''}" data-opt="${encodeURIComponent(o)}">${o}</button>`).join('')}</div>`}
+ else if(k==='choice'){const src=P.mode==='main'?t:t.steps[P.si],opts=src.options,oh=src.optHtml;/* optHtml: {Wert:'<svg…>'} zeigt Bilder statt Text */
+  ctrl=`<div class="opts ${oh?'picopts':''}">${opts.map(o=>`<button class="opt ${P.wrong.includes(o)?'wrong':''}" data-opt="${encodeURIComponent(o)}" ${oh?`aria-label="${esc(o)}"`:''}>${oh&&oh[o]?oh[o]:o}</button>`).join('')}</div>`}
  else if(k==='word')ctrl=keyboard();
  else if(k==='tiles')ctrl=tilesPad();
  else{const onQ=k==='rest'&&restParts().r===null;
@@ -282,6 +289,7 @@ app.addEventListener('click',e=>{
   if(k==='del'){P.input=P.input.slice(0,-1);P.used.pop()}
   else if(k==='ok'){if(P.input)submit(P.input);return}
   else if(k==='caps')P.caps=!P.caps;
+  else if(k==='space'){if(P.input&&!P.input.endsWith(' ')&&P.input.length<24)P.input+=' '}
   else if(P.input.length<24){P.input+=P.caps?k.toUpperCase():k;P.caps=false}
   return render()}
  if(b.dataset.tile!==undefined){if(!P||P.solved)return;const i=+b.dataset.tile;if(P.used.includes(i))return;P.used.push(i);P.input+=curStep().tiles[i];return render()}
@@ -296,7 +304,7 @@ app.addEventListener('click',e=>{
  if(a==='relearn'){clearTimeout(flashTimer);P.flashing=false;L={id:P.id,i:0,back:true};view='learn';return render()}
  if(a==='lnext'){L.i++;return render()} if(a==='lprev'){L.i--;return render()}
  if(a==='lstart'){if(L.back&&P&&P.id===L.id){view='practice';return render()}return startPractice(L.id)}
- if(a==='speak'){const t=P.t;if(t.say)return sayPlain(t.say);return(isPlain(P.id)?sayPlain:speak)(t.stepsOnly?t.story+' '+t.frage:t.prompt)}
+ if(a==='speak'){const t=P.t;if(t.say)return sayPlain(t.say,t.lang);return(isPlain(P.id)?sayPlain:speak)(t.stepsOnly?t.story+' '+t.frage:t.prompt)}
  if(a==='speak-learn'){const s=STMAP[L.id].learn[L.i];return(isPlain(L.id)?sayPlain:speak)(s.h+'. '+s.b)}
  if(a==='reset'){confirmReset=true;render();document.querySelector('details.parents').open=true;return}
  if(a==='reset-no'){confirmReset=false;render();document.querySelector('details.parents').open=true;return}
@@ -311,13 +319,14 @@ document.addEventListener('keydown',e=>{
  const k=curKind();
  if(k==='word'){
   if(e.key.length===1&&/^[a-zäöüß]$/i.test(e.key)&&P.input.length<24){e.preventDefault();P.input+=e.key;P.caps=false;render()}
+  else if(e.key===' '&&P.input&&!P.input.endsWith(' ')){e.preventDefault();P.input+=' ';render()}
   else if(e.key==='Backspace'){e.preventDefault();P.input=P.input.slice(0,-1);render()}
-  else if(e.key==='Enter'&&P.input){submit(P.input)}
+  else if(e.key==='Enter'&&P.input){e.preventDefault();submit(P.input)}
   return}
  if(k==='rest'){let m=null;if(/^[0-9]$/.test(e.key))m=e.key;else if(e.key==='Backspace')m='del';else if(e.key==='Enter')m='ok';else if(/^[rR ]$/.test(e.key)||e.key==='Tab')m='next';
   if(m){e.preventDefault();restKey(m);if(view==='practice'&&!P.solved)render()}return}
  if(k!=='num')return;
  if(/^[0-9]$/.test(e.key)&&P.input.length<3){P.input+=e.key;render()}
  else if(e.key==='Backspace'){P.input=P.input.slice(0,-1);render()}
- else if(e.key==='Enter'&&P.input!==''){submit(P.input)}
+ else if(e.key==='Enter'&&P.input!==''){e.preventDefault();submit(P.input)}
 });

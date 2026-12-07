@@ -43,6 +43,9 @@ Stations-IDs müssen über alle Themen eindeutig sein (Präfix mit dem Themen-K�
 - `js/topics/_vorlage.js` – Vorlage für neue Themen (nicht eingebunden)
 - `js/main.js` – Startet die App
 
+## Englisch (Klasse 3)
+Fach **Englisch** mit fünf Übungsplätzen: School things, Colours, Numbers 1–20, Hello! (sich vorstellen) und Places. Lernkarten mit Bildern zum Antippen und Anhören, Merk-Tricks für schwierige Schreibweisen. Der **Kleine Test** mischt Aufgaben wie in einer Probe: Bild anschauen, englisches Wort schreiben oder auswählen.
+
 ## Teilen mit Rest
 Station „Teilen mit Rest“: Äpfel gerecht auf Pferde verteilen, Rest im Eimer. Eingabe in zwei Feldern (Ergebnis, Rest), gezielte Hinweise bei zu großem Rest oder zu großem Ergebnis, Hilfe in drei Schritten (Zahl aus der Reihe suchen, Malaufgabe, Rest). Dazu die Station „Mal und Geteilt“ fürs gemischte Einmaleins.
 
